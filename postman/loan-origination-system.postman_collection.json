@@ -1,0 +1,139 @@
+{
+  "info": {
+    "name": "Loan Origination System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "loanId",
+      "value": "1"
+    },
+    {
+      "key": "reviewLoanId",
+      "value": "2"
+    },
+    {
+      "key": "agentId",
+      "value": "2"
+    }
+  ],
+  "item": [
+    {
+      "name": "Submit Loan - Success",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/loans",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer_name\": \"Asha Sharma\",\n  \"customer_phone\": \"9999999999\",\n  \"loan_amount\": 250000,\n  \"loan_type\": \"PERSONAL\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Submit Loan - Under Review Candidate",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/loans",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer_name\": \"Ravi Kumar\",\n  \"customer_phone\": \"9888888888\",\n  \"loan_amount\": 750000,\n  \"loan_type\": \"BUSINESS\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Submit Loan - Validation Failure",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/loans",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer_name\": \"\",\n  \"customer_phone\": \"abc\",\n  \"loan_amount\": 0,\n  \"loan_type\": \"PERSONAL\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Fetch Loans by Status",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/loans?status=UNDER_REVIEW&page=0&size=10"
+      }
+    },
+    {
+      "name": "Fetch All Loans",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/loans?page=0&size=10"
+      }
+    },
+    {
+      "name": "Status Counts",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/loans/status-count"
+      }
+    },
+    {
+      "name": "Top Customers",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/customers/top"
+      }
+    },
+    {
+      "name": "Agent Decision - Approve",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/agents/{{agentId}}/loans/{{reviewLoanId}}/decision",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"decision\": \"APPROVE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Agent Decision - Conflict Failure",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/agents/999/loans/{{reviewLoanId}}/decision",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"decision\": \"REJECT\"\n}"
+        }
+      }
+    }
+  ]
+}
