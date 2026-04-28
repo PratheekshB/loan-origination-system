@@ -81,8 +81,8 @@ It can be removed or restricted to a development profile if not required.
 
 ```json
 {
-  "customer_name": "Asha Sharma",
-  "customer_phone": "9999999999",
+  "customer_name": "Pratheeksh B",
+  "customer_phone": "9535416976",
   "loan_amount": 250000,
   "loan_type": "PERSONAL"
 }
