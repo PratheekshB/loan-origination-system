@@ -203,7 +203,5 @@ Import:
 postman/loan-origination-system.postman_collection.json
 ```
 ## Submission
-
-GitHub Repository Link:
-
-https://github.com/your-username/loan-origination-system
+GitHub:  
+https://github.com/PratheekshB/loan-origination-system
