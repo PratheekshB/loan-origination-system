@@ -28,7 +28,7 @@ It focuses on concurrent processing, agent-based review flow, and clean system d
 ---
 
 ## Setup Instructions
-
+Requires MySQL running on localhost:3306
 ### 1. Create database
 
 ```sql
